@@ -6,7 +6,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:4px}
 
-.mast{max-width:1800px;margin:0 auto;min-height:max(520px,calc(100svh - 212px));padding:40px 48px 24px;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,38fr);justify-content:space-between;align-items:center;gap:48px}
+.mast{position:relative;max-width:1800px;margin:0 auto;min-height:max(520px,calc(100svh - 212px));padding:40px 48px 24px;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,38fr);justify-content:space-between;align-items:center;gap:48px}
 .name{position:relative;font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;padding-left:32px}
 .name .hi{position:absolute;left:0;top:8px;font:600 18px/1 Archivo,sans-serif}
 .name .line{display:block;width:max-content;font-size:15vw;line-height:.8;white-space:nowrap}
@@ -98,6 +98,15 @@ a{color:inherit}
 .corner ol{list-style:none;padding:0}
 .corner button{min-height:28px;font-weight:500}
 .corner button:hover{color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* stickers */
+.pop{transform:translate(var(--fx),var(--fy)) scale(.2);opacity:0;visibility:hidden;transition:transform 180ms var(--ease),opacity 120ms var(--ease),visibility 180ms}
+.tile.hot .pop,.tile:focus-visible .pop{transform:rotate(var(--r)) scale(var(--s));opacity:1;visibility:visible;transition:transform 380ms cubic-bezier(.3,1.35,.5,1) var(--w),opacity 100ms linear var(--w),visibility 0s}
+.loose button{position:absolute;z-index:3;transform:rotate(var(--r));transition:transform 260ms var(--ease)}
+.loose svg{display:block;width:100%;height:100%;overflow:visible}
+.loose button:active{transform:rotate(var(--r)) scale(.96)}
+@media (hover:hover){.loose button:hover{transform:rotate(calc(var(--r)*-1)) translateY(-6px) scale(1.12)}}
+@media (hover:none){.tile.on .pop{transform:rotate(var(--r)) scale(var(--s));opacity:1;visibility:visible;transition:transform 380ms cubic-bezier(.3,1.35,.5,1) var(--w),opacity 100ms linear var(--w),visibility 0s}}
 
 .resume.top{margin-top:24px}
 .bar{display:none}

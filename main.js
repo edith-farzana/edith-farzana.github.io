@@ -57,7 +57,7 @@ function build() {
     const fill = t.blank
       ? `<path d="${q.d}" fill="#e3dac7"/><path d="${q.d}" fill="none" stroke="#8b7f6d" stroke-width="2" stroke-dasharray="7 7"/>`
       : `<g clip-path="url(#c${i})"><g transform="translate(${mx} ${my}) rotate(${q.a}) scale(${Math.max(k, .8)})">${art[0]}</g><g transform="translate(${mx} ${my}) rotate(${q.a * .4}) scale(${k * (q.arc ? .92 : 1)})">${art[1]}</g>${badges(t, q, g, k)}</g>`;
-    html += `<button class="tile" data-open="${t.id}" aria-label="${CATS[t.cat].name}: ${t.label}. ${t.blurb}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--nx:${q.n[0].toFixed(3)};--ny:${q.n[1].toFixed(3)}"><svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"><clipPath id="c${i}"><path d="${q.d}"/></clipPath><path class="shade" d="${q.d}" fill="${INK}" style="filter:drop-shadow(0 8px 10px rgba(23,19,15,.5))"/>${fill}${cap}<path class="rim" d="${q.d}"/><path class="hit" d="${q.d}" fill="transparent"/></svg></button>`;
+    html += `<button class="tile" data-open="${t.id}" aria-label="${CATS[t.cat].name}: ${t.label}. ${t.blurb}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--nx:${q.n[0].toFixed(3)};--ny:${q.n[1].toFixed(3)}"><svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"><clipPath id="c${i}"><path d="${q.d}"/></clipPath><path class="shade" d="${q.d}" fill="${INK}" style="filter:drop-shadow(0 8px 10px rgba(23,19,15,.5))"/>${fill}${cap}<path class="rim" d="${q.d}"/><path class="hit" d="${q.d}" fill="transparent"/>${pops(t, i, q, g, k)}</svg></button>`;
     if (!g.compact) { const L = label(i, t, q, g); labels += L.html; svg += L.arrow; }
   }
   base.innerHTML = svg; tilesBox.innerHTML = html + labels;
@@ -81,6 +81,15 @@ function edge(g) {
     i = j;
   }
   return s;
+}
+
+function pops(t, i, q, g, k) {                  // stickers wait behind the picture's centre and jump to two corners
+  if (!POPS[t.id]) return '';
+  const inset = g.compact ? 8 : 6, step = Math.PI / 7, size = g.compact ? Math.max(.4, k * .92) : .82 * Math.max(k, .8);
+  const at = q.arc
+    ? [[g.R - (g.compact ? inset : 36), q.a * Math.PI / 180 - step * .4], [g.r + inset * 2, q.a * Math.PI / 180 + step * .36]].map(([m, a]) => [g.cx + m * Math.sin(a), g.top + g.R - m * Math.cos(a)])
+    : [[q.c[0] + q.n[0] * (g.band / 2 - inset), q.c[1] - g.len * .37], [q.c[0] - q.n[0] * (g.band / 2 - inset * 2), q.c[1] + g.len * .36]];
+  return POPS[t.id].map((id, n) => `<g transform="translate(${at[n]})"><g class="pop" style="--fx:${f(q.c[0] - at[n][0])}px;--fy:${f(q.c[1] - at[n][1])}px;--r:${n ? 9 : -9}deg;--s:${size.toFixed(2)};--w:${n * 50}ms">${cut(STICKER[id])}</g></g>`).join('');
 }
 
 function badges(t, q, g, k) {                   // small logo stickers in the outer corners of the arc
@@ -223,6 +232,9 @@ function fitName() {
   const size = lines.map(l => { l.style.fontSize = '100px'; return 100 * w / l.offsetWidth; });
   const tall = (size[0] + size[1]) * .8, room = innerWidth < 640 ? 1e4 : innerWidth < 1200 ? innerHeight * .42 : innerHeight - 300, k = Math.min(1, room / tall);
   lines.forEach((l, i) => { l.style.fontSize = size[i] * k + 'px'; });
+  // loose stickers on the name
+  const m = $('.mast').getBoundingClientRect(), wide = Math.max(46, Math.min(104, box.clientWidth * .13));
+  $('#loose').innerHTML = LOOSE.map(([s, id, line, x, y, r]) => { const b = lines[line].getBoundingClientRect(); return `<button data-open="${id}" aria-label="${ALL[id].label}" style="left:${Math.max(6, Math.min(m.width - wide - 6, b.left - m.left + b.width * x - wide / 2))}px;top:${b.top - m.top + b.height * y - wide / 2}px;width:${wide}px;height:${wide}px;--r:${r}deg"><svg viewBox="-50 -50 100 100" aria-hidden="true">${cut(STICKER[s])}</svg></button>`; }).join('');
 }
 
 const start = () => { fitName(); build(); showBar(); };

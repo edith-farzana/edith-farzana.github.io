@@ -169,25 +169,31 @@ function fill(t) {
 }
 
 function fitStory() {                           // one fixed height for every topic, always inside the window
-  story.style.minHeight = '';
-  const room = Math.min(geo.vh - 40, 860); let h = 0;
-  for (let fs = geo.compact ? 15 : 17; fs >= 13; fs -= .5) {
-    story.style.setProperty('--fs', fs + 'px'); h = 0;
+  story.style.minHeight = story.style.maxHeight = ''; story.classList.remove('scroll');
+  const foot = geo.compact ? 76 : 0, view = geo.vh - foot, room = Math.min(view - (geo.compact ? 16 : 40), 860); let h = 0;
+  // short screens drop the big title so the heading and the text always fit
+  sizes: for (const tight of geo.compact ? [false, true] : [false]) for (let fs = geo.compact ? 15 : 17; fs >= (geo.compact && !tight ? 14 : 13); fs -= .5) {
+    story.classList.toggle('tight', tight); story.style.setProperty('--fs', fs + 'px'); h = 0;
     for (const id in ALL) { fill(ALL[id]); h = Math.max(h, story.offsetHeight); }
-    if (h <= room) break;
+    if (h <= room) break sizes;
   }
+  if (geo.compact && h > view - 8) { h = view - 12; story.style.maxHeight = h + 'px'; story.classList.add('scroll'); }   // tiny phones
   story.style.minHeight = h + 'px';
-  story.style.top = (h > geo.vh - 16 ? geo.vh - h - 8 : (geo.vh - h) / 2) + 'px';
+  story.style.top = (h > view - 8 ? view - h - 4 : (view - h) / 2) + 'px';
   fill(ALL[current]);
 }
 
-function mark() { document.querySelectorAll('#tiles [data-open]').forEach(el => { const on = el.dataset.open === current; el.classList.toggle('on', on); if (el.matches('.tile')) el.setAttribute('aria-pressed', on); }); }
+function mark() { document.querySelectorAll('#tiles [data-open]').forEach(el => { const on = el.dataset.open === current; el.classList.toggle('on', on); if (el.matches('.tile')) el.setAttribute('aria-pressed', on); });
+  const t = ALL[current], i = TOPICS.indexOf(t);
+  $('#bar span').textContent = i < 0 ? `${TOPICS.length} stories` : `${CATS[t.cat].name}, ${i + 1} of ${TOPICS.length}`;
+  $('#bar b').textContent = i < 0 ? 'Tap a picture to begin' : t.label;
+}
 
 function open(id) {
   if (!ALL[id]) return;
   current = id; mark(); history.replaceState(null, '', id === 'home' ? location.pathname : '#' + id);
   story.classList.add('swap'); clearTimeout(open.t);
-  open.t = setTimeout(() => { fill(ALL[id]); story.classList.remove('swap'); }, calm.matches ? 0 : 160);
+  open.t = setTimeout(() => { fill(ALL[id]); story.scrollTop = 0; story.classList.remove('swap'); }, calm.matches ? 0 : 160);
   // bring the middle into view only if it is not already there
   const y0 = poster.offsetTop + well.offsetTop, stick = parseFloat(story.style.top), lo = y0 - stick, hi = lo + well.offsetHeight - story.offsetHeight;
   const to = Math.max(lo, Math.min(Math.max(lo, hi), scrollY));
@@ -195,12 +201,21 @@ function open(id) {
 }
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(b.dataset.open); });
-for (const [type, on] of [['mouseover', true], ['mouseout', false]]) tilesBox.addEventListener(type, e => { const el = e.target.closest('[data-open]'); if (el) tilesBox.querySelectorAll(`[data-open="${el.dataset.open}"]`).forEach(x => x.classList.toggle('hot', on)), base.querySelectorAll(`[data-for="${el.dataset.open}"]`).forEach(x => x.classList.toggle('hot', on)); });
+if (matchMedia('(hover:hover)').matches) for (const [type, on] of [['mouseover', true], ['mouseout', false]]) tilesBox.addEventListener(type, e => { const el = e.target.closest('[data-open]'); if (el) tilesBox.querySelectorAll(`[data-open="${el.dataset.open}"]`).forEach(x => x.classList.toggle('hot', on)), base.querySelectorAll(`[data-for="${el.dataset.open}"]`).forEach(x => x.classList.toggle('hot', on)); });
 $('#me').addEventListener('click', () => {
   scrollTo({ top: 0 }); const c = $('#contact'); c.focus({ preventScroll: true });
   const lit = () => { c.classList.remove('lit'); void c.offsetWidth; c.classList.add('lit'); };
   if (calm.matches || scrollY < 4) lit(); else { const go = () => { if (scrollY < 40) { removeEventListener('scroll', go); lit(); } }; addEventListener('scroll', go, { passive: true }); }
 });
+
+// ---------- the story bar on phones and tablets ----------
+$('#bar').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b) return;
+  const n = TOPICS.length, i = TOPICS.indexOf(ALL[current]);
+  open(TOPICS[i < 0 ? (b.dataset.step > 0 ? 0 : n - 1) : (i + +b.dataset.step + n) % n].id);
+});
+const showBar = () => { const r = well.getBoundingClientRect(); $('#bar').classList.toggle('show', r.top < innerHeight * .55 && r.bottom > innerHeight * .6); };
+addEventListener('scroll', showBar, { passive: true });
 
 // ---------- the masthead ----------
 function fitName() {
@@ -210,7 +225,7 @@ function fitName() {
   lines.forEach((l, i) => { l.style.fontSize = size[i] * k + 'px'; });
 }
 
-const start = () => { fitName(); build(); };
+const start = () => { fitName(); build(); showBar(); };
 if (ALL[location.hash.slice(1)]) current = location.hash.slice(1);
 start(); document.fonts.ready.then(start); document.fonts.addEventListener?.('loadingdone', start);
 let rw = innerWidth, rh = innerHeight, rt;

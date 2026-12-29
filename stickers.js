@@ -37,8 +37,8 @@ const STICKER = {
   ufo: `${pa('M-14 14H14L30 46H-30Z', YELLOW)}${pa('M-24-6a24 28 0 0 1 48 0Z', '#d5ebf7')}<ellipse cy="4" rx="48" ry="16" fill="${PINK}"/>${ci(-26, 5, 5, YELLOW)}${ci(0, 9, 5, YELLOW)}${ci(26, 5, 5, YELLOW)}`
 };
 // two per picture: the first sits on the outer corner, the second on the inner one
-const POPS = { bel: ['wrench', 'gauge'], safenet: ['phone', 'shield'], faris: ['chart', 'heart'], bmtc: ['ticket', 'pin'], lock: ['key', 'camera'], tedx: ['bulb', 'mega'], stage: ['mask', 'spot'],
+const POPS = { bel: ['wrench', 'gauge'], safenet: ['phone', 'shield'], fuzzbuzz: ['lens', 'phone'], faris: ['chart', 'heart'], bmtc: ['ticket', 'pin'], lock: ['key', 'camera'], tedx: ['bulb', 'mega'], stage: ['mask', 'spot'],
   edu: ['book', 'pencil'], prog: ['laptop', 'coffee'], ml: ['chip', 'eye'], api: ['server', 'bolt'], web: ['page', 'phone'], eng: ['bug', 'wrench'], cs: ['pencil', 'laptop'],
-  nss: ['leaf', 'heart'], linkedin: ['chat', 'bag'], github: ['star', 'laptop'], resume: ['plane', 'mail'], evidence: ['lens', 'camera'], maze: ['flag', 'key'], zap: ['ufo', 'star'] };
+  nss: ['leaf', 'heart'], linkedin: ['chat', 'bag'], github: ['star', 'laptop'], evidence: ['lens', 'camera'], maze: ['flag', 'key'], zap: ['ufo', 'star'] };
 // loose ones stuck on the name: [sticker, story it opens, line of the name, across, down, lean]
 const LOOSE = [['laptop', 'prog', 0, .985, .1, 9], ['mask', 'stage', 1, .015, .93, -10], ['mega', 'tedx', 1, .985, .9, 8], ['bug', 'eng', 0, .43, .04, -14]];

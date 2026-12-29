@@ -3,7 +3,7 @@ const poster = $('#poster'), base = $('#base'), well = $('#well'), story = $('#s
 const ALL = Object.fromEntries([HOME, ...TOPICS].map(t => [t.id, t]));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 'home', geo;
-const MARK = { Python: 'python', TensorFlow: 'tensorflow', PyTorch: 'pytorch', 'Scikit-learn': 'sklearn', FastAPI: 'fastapi', React: 'react', TypeScript: 'typescript', Android: 'android', OpenCV: 'opencv', Java: 'java', 'C/C++': 'cpp', Git: 'git', GitHub: 'github', LinkedIn: 'linkedin', Flutter: 'flutter', JavaScript: 'javascript' };
+const MARK = { Python: 'python', Gemini: 'gemini', TensorFlow: 'tensorflow', PyTorch: 'pytorch', 'Scikit-learn': 'sklearn', FastAPI: 'fastapi', React: 'react', TypeScript: 'typescript', Android: 'android', OpenCV: 'opencv', Java: 'java', 'C/C++': 'cpp', Git: 'git', GitHub: 'github', LinkedIn: 'linkedin', Flutter: 'flutter', JavaScript: 'javascript' };
 
 document.body.insertAdjacentHTML('afterbegin', DEFS);
 
@@ -18,7 +18,7 @@ function measure() {
   g.figW = compact ? Math.min(2 * g.r + g.band * .7, 400) : Math.min(420 * s, (vh - 72) * 472 / 899);
   g.figH = g.figW * 899 / 472;
   g.figTop = g.bottom - g.figH - (compact ? g.band * .25 : g.band * .2);
-  g.H = g.bottom + (compact ? (W < 640 ? 324 : 216) : 48);
+  g.H = g.bottom + (compact ? (W < 640 ? 364 : 256) : 48);
   return g;
 }
 

@@ -75,8 +75,8 @@ function edge(g) {
       s += `<path fill="${c.color}" d="M${at(RO, a)}A${RO} ${RO} 0 0 1 ${at(RO, b)}L${at(R - 1, b)}A${R - 1} ${R - 1} 0 0 0 ${at(R - 1, a)}Z"/><path id="e${++n}" fill="none" d="M${at(m, a)}A${m} ${m} 0 0 1 ${at(m, b)}"/><text class="edge" ${txt}><textPath href="#e${n}" startOffset="50%">${c.name}</textPath></text>`;
     } else {
       const right = from === 14, x = right ? cx + R - 1 : cx - RO, y0 = sideTop + (i - from) * len + (i > from ? 2 : 0), y1 = sideTop + (j - from) * len - (j < to ? 2 : 0);
-      s += `<rect x="${x}" y="${y0}" width="${strip + 1}" height="${y1 - y0}" fill="${c.color}"/>`;
-      for (let k = i; k < j; k += 2) s += `<text class="edge" ${txt} transform="translate(${x + (strip + 1) / 2} ${sideTop + (k - from + .5) * len}) rotate(${right ? 90 : -90})" y="${fs * .35}">${c.name}</text>`;
+      s += `<rect class="strip" x="${x}" y="${y0}" width="${strip + 1}" height="${y1 - y0}" fill="${c.color}"/>`;
+      for (let k = i; k < j; k += 2) s += `<text class="edge side" data-y="${sideTop + (k - from + .5) * len}" ${txt} transform="translate(${x + (strip + 1) / 2} ${sideTop + (k - from + .5) * len}) rotate(${right ? 90 : -90})" y="${fs * .35}">${c.name}</text>`;
     }
     i = j;
   }
@@ -99,7 +99,7 @@ function badges(t, q, g, k) {                   // small logo stickers in the ou
 
 const arrow = (from, mid, to, id = '', i = 0) => {  // tip pulls back and pushes toward what it points at
   const a = Math.atan2(to[1] - mid[1], to[0] - mid[0]), h = z => [to[0] - 10 * Math.cos(a + z), to[1] - 10 * Math.sin(a + z)];
-  return `<g class="arrow" data-for="${id}" style="--ax:${Math.cos(a).toFixed(2)};--ay:${Math.sin(a).toFixed(2)};animation-delay:${-(i * 230) % 1600}ms"><path d="M${from}Q${mid} ${to}M${h(.5)}L${to}L${h(-.5)}"/></g>`;
+  return `<g class="arrow" data-for="${id}" style="--ax:${Math.cos(a).toFixed(2)};--ay:${Math.sin(a).toFixed(2)};animation-delay:${-(i * 230) % 1600}ms"><path class="shaft" pathLength="1" d="M${from}Q${mid} ${to}"/><path class="head" d="M${h(.5)}L${to}L${h(-.5)}"/></g>`;
 };
 
 function label(i, t, q, g) {
@@ -237,7 +237,7 @@ function fitName() {
   $('#loose').innerHTML = LOOSE.map(([s, id, line, x, y, r]) => { const b = lines[line].getBoundingClientRect(); return `<button data-open="${id}" aria-label="${ALL[id].label}" style="left:${Math.max(6, Math.min(m.width - wide - 6, b.left - m.left + b.width * x - wide / 2))}px;top:${b.top - m.top + b.height * y - wide / 2}px;width:${wide}px;height:${wide}px;--r:${r}deg"><svg viewBox="-50 -50 100 100" aria-hidden="true">${cut(STICKER[s])}</svg></button>`; }).join('');
 }
 
-const start = () => { fitName(); build(); showBar(); };
+const start = () => { document.documentElement.classList.remove('sd'); fitName(); build(); showBar(); dispatchEvent(new Event('built')); };
 if (ALL[location.hash.slice(1)]) current = location.hash.slice(1);
 start(); document.fonts.ready.then(start); document.fonts.addEventListener?.('loadingdone', start);
 let rw = innerWidth, rh = innerHeight, rt;

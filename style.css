@@ -138,3 +138,21 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.arrow,.bar svg{animation:none!important}html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation-duration:.01s!important}}
 @media (min-width:800px) and (max-width:1199px){.mast{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;gap:40px;padding:40px 32px 24px}}
 @media (max-width:799px){.resume.top{display:flex;justify-content:center;margin-top:20px}}
+
+
+/* scroll-driven micro animations (scroll.js sets the values) */
+.sd .name .line{translate:calc(var(--out,0)*28px) 0}
+.sd .name .line+.line{translate:calc(var(--out,0)*-28px) 0}
+.sd .loose button{rotate:calc(var(--out,0)*110deg);translate:0 calc(var(--out,0)*36px)}
+.sd .loose button:nth-child(even){rotate:calc(var(--out,0)*-90deg);translate:0 calc(var(--out,0)*-28px)}
+.arrow .shaft{stroke-dasharray:1 1.1}
+.sd .arrow .shaft{stroke-dashoffset:calc(1 - var(--draw,1));opacity:clamp(0,var(--draw,1)*20,1)}
+.sd .arrow .head{opacity:clamp(0,(var(--draw,1) - .75)*5,1)}
+.strip{transform-box:fill-box;transform-origin:50% 0}
+.sd .tube{clip-path:inset(-40% var(--cut,-10%) -40% -10%)}
+.sd .bubbles{transform-origin:0 100%}
+.sd .tile.peek{z-index:2}
+.sd .tile.peek.on{z-index:3}
+.sd .tile.peek.hot,.sd .tile.peek:focus-visible{z-index:4}
+.sd .tile.peek .pop{transform:rotate(var(--r)) scale(var(--s));opacity:1;visibility:visible;transition:transform 380ms cubic-bezier(.3,1.35,.5,1) var(--w),opacity 100ms linear var(--w),visibility 0s}
+.sd .mast{overflow-x:clip}

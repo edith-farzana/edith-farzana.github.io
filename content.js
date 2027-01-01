@@ -61,9 +61,9 @@ const TOPICS = [
            ['How it explains itself', 'I compared Logistic Regression, Random Forest, XGBoost and PyTorch models, and then used SHAP to show what drives each prediction.']],
     big: 'FARIS', script: 'knows why' },
   // ----- top arc and first on the right: leadership
-  { id: 'tedx', cat: 'lead', label: 'Big ideas need a crew', short: 'TEDx', blurb: 'President of TEDx Presidency University',
+  { id: 'tedx', cat: 'lead', label: 'Big ideas need a crew', short: 'TEDx', blurb: 'Former president of TEDx Presidency University',
     stand: '10+ people behind the scenes, 500+ in the seats',
-    by: 'President, TEDx Presidency University',
+    by: 'Former president, TEDx Presidency University',
     cols: [['The crew', 'I led a multidisciplinary team of more than 10 people for events with more than 500 attendees.'],
            ['The work', 'We managed speaker outreach, stakeholder engagement, event operations, logistics and the audience experience.']],
     big: 'TEDx', script: 'needs a crew' },

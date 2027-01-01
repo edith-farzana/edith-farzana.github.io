@@ -18,7 +18,7 @@ function measure() {
   g.figW = compact ? Math.min(2 * g.r + g.band * .7, 400) : Math.min(420 * s, (vh - 72) * 472 / 899);
   g.figH = g.figW * 899 / 472;
   g.figTop = g.bottom - g.figH - (compact ? g.band * .25 : g.band * .2);
-  g.H = g.bottom + (compact ? (W < 640 ? 404 : 296) : 48);
+  g.H = g.bottom + (compact ? (W < 640 ? 444 : 336) : 48);
   return g;
 }
 
